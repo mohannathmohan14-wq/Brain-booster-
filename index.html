@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>BRAIN BOOST — Mind Training</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div><b>BRAIN<span>BOOST</span></b><small>MIND TRAINING ARENA</small></div></div>
+    <nav>
+      <button class="nav active" data-view="home">⌂ <span>Dashboard</span></button>
+      <button class="nav" data-view="play">◉ <span>Play challenges</span></button>
+      <button class="nav" data-view="leaderboard">♛ <span>Leaderboard</span></button>
+      <button class="nav" data-view="progress">◫ <span>My progress</span></button>
+    </nav>
+    <div class="side-bottom"><div class="mini-avatar">BB</div><div><b>Guest player</b><small>Local demo profile</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand">✦ BRAIN<span>BOOST</span></div><div class="top-right"><span class="streak">🔥 <b id="streak">1</b> day streak</span><div class="avatar">G</div></div></header>
+    <section id="home" class="view active-view">
+      <div class="hero"><div><div class="eyebrow">YOUR DAILY MIND WORKOUT</div><h1>Train your mind.<br><em>Level up daily.</em></h1><p>Short, engaging challenges for memory, focus, observation and logical thinking.</p><button class="gold-btn" id="startBtn">Start today's challenge <span>→</span></button></div><div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="brain">🧠</div><div class="floating f1">FOCUS +</div><div class="floating f2">MEMORY</div><div class="floating f3">LOGIC</div></div></div>
+      <div class="section-head"><div><div class="eyebrow">YOUR SNAPSHOT</div><h2>Performance overview</h2></div><span class="muted">This device</span></div>
+      <div class="stats"><article class="stat"><span class="stat-icon">✦</span><small>BRAIN POINTS</small><strong id="points">0</strong><label>Earned in this demo</label></article><article class="stat"><span class="stat-icon">◈</span><small>CHALLENGES PLAYED</small><strong id="played">0</strong><label>Keep practising</label></article><article class="stat"><span class="stat-icon">◎</span><small>ACCURACY</small><strong id="accuracy">—</strong><label>Correct answers</label></article><article class="stat"><span class="stat-icon">♛</span><small>CITY RANK</small><strong id="cityRank">—</strong><label>Demo leaderboard</label></article></div>
+      <div class="section-head"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Training modes</h2></div><button class="text-btn" data-goto="play">View all →</button></div>
+      <div class="mode-grid"><article class="mode-card"><div class="mode-emoji">🎬</div><h3>Real-world video</h3><p>Watch closely, then recall details.</p><span>OBSERVATION · MEMORY</span></article><article class="mode-card"><div class="mode-emoji">🧩</div><h3>Pattern & logic</h3><p>Find relationships and solve patterns.</p><span>REASONING</span></article><article class="mode-card"><div class="mode-emoji">🎯</div><h3>Focus sprint</h3><p>Filter distractions and spot a target.</p><span>ATTENTION</span></article></div>
+      <p class="disclaimer">Brain Boost tracks game performance, not a clinical IQ score. Practice may improve familiarity with these tasks, but IQ gains are not guaranteed.</p>
+    </section>
+    <section id="play" class="view">
+      <div class="page-title"><div class="eyebrow">TRAINING ARENA</div><h1>Choose your challenge</h1><p>Watch, notice, remember — then answer.</p></div>
+      <div class="challenge-layout"><div class="challenge-main">
+        <div class="video-card"><div class="video-head"><div><span class="live-dot"></span> FEATURED VIDEO CHALLENGE <span class="level-tag">LEVEL 01</span></div><span class="muted" id="videoDuration">~20 sec</span></div>
+          <div class="video-wrap"><video id="challengeVideo" controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200&q=80"><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">Your browser does not support video.</video><div id="videoOverlay" class="video-overlay"><div class="play-symbol">▶</div><b>Observe every detail</b><small>Play the clip, then begin the questions.</small></div></div>
+          <div class="video-foot"><span>🌿 Nature · Visual observation</span><button class="gold-btn small" id="beginQuiz" disabled>I've watched it →</button></div>
+        </div>
+        <div id="quizPanel" class="quiz-panel hidden"><div class="quiz-top"><span class="eyebrow">RECALL CHECK</span><span id="qCount">QUESTION 1 / 3</span></div><div class="progress-line"><div id="quizProgress"></div></div><h2 id="questionText"></h2><div id="answers" class="answers"></div><div id="feedback" class="feedback hidden"></div><button id="nextQuestion" class="gold-btn hidden">Continue →</button></div>
+      </div>
+      <aside class="challenge-aside"><div class="aside-card"><div class="eyebrow">TODAY'S TARGET</div><h3>Notice more.<br>Remember better.</h3><div class="target-row"><span>◉</span><div><b>Observation</b><small>Spot details in a scene</small></div></div><div class="target-row"><span>◈</span><div><b>Working memory</b><small>Recall what you saw</small></div></div><div class="target-row"><span>⌁</span><div><b>Attention</b><small>Stay with the task</small></div></div></div><div class="aside-card tip"><b>✧ Training tip</b><p>Watch once without pausing. Try to notice the subject, background, movement and sequence.</p></div></aside></div>
+    </section>
+    <section id="leaderboard" class="view"><div class="page-title"><div class="eyebrow">THE COMMUNITY ARENA</div><h1>Climb the ranks.</h1><p>Choose your city to preview the leaderboard experience.</p></div><div class="rank-controls"><label for="citySelect">YOUR CITY</label><select id="citySelect"><option>Jaipur</option><option>Hanumangarh</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option></select><div class="rank-tabs"><button class="selected" data-rank="city">City</button><button data-rank="state">State</button><button data-rank="india">India</button><button data-rank="world">World</button></div></div><div class="leader-card"><div class="leader-title"><div><div class="eyebrow" id="rankEyebrow">JAIPUR · CITY RANK</div><h2>Top players</h2></div><span class="demo-pill">SAMPLE DATA</span></div><div id="leaderRows"></div><div class="leader-note">Demo rankings are illustrative only. A live public leaderboard needs player accounts, a secure database and verified score submissions.</div></div></section>
+    <section id="progress" class="view"><div class="page-title"><div class="eyebrow">YOUR TRAINING HISTORY</div><h1>Progress, not pressure.</h1><p>Track your practice over time.</p></div><div class="stats progress-stats"><article class="stat"><small>TOTAL POINTS</small><strong id="pPoints">0</strong></article><article class="stat"><small>ROUNDS PLAYED</small><strong id="pPlayed">0</strong></article><article class="stat"><small>ANSWER ACCURACY</small><strong id="pAccuracy">—</strong></article></div><div class="leader-card"><h2>Recent activity</h2><div id="history"><p class="muted">No challenges completed yet. Your completed rounds will appear here.</p></div></div><p class="disclaimer">Scores reflect performance inside this game only. They are not a medical, educational or standardized intelligence assessment.</p></section>
+    <footer>© 2026 BRAIN BOOST <span>Built for curious minds.</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
